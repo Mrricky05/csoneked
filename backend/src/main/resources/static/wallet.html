@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hancoin (Hc) Vásárlás & Egyenleg - C.S.Ő EVENT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* Egyenleg & Hancoin csomagok stílusai */
+    .wallet-hero-card {
+      background: linear-gradient(135deg, #1C1C1C 0%, #2E1B10 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      border: 2px solid var(--cso-orange);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+    .wallet-balance-num {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--cso-orange-soft);
+      line-height: 1;
+      margin: 0.5rem 0 0.25rem;
+    }
+    .coin-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(217, 115, 47, 0.2);
+      border: 1px solid var(--cso-orange);
+      padding: 0.3rem 0.75rem;
+      border-radius: var(--radius-full);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--cso-orange-soft);
+    }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .package-card {
+      background: #FFFFFF;
+      border: 2px solid var(--cso-border);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      text-align: center;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    .package-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--cso-orange);
+    }
+    .package-card.featured {
+      border-color: var(--cso-orange);
+      box-shadow: 0 8px 24px rgba(217, 115, 47, 0.18);
+      background: #FFFAF5;
+    }
+    .featured-tag {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cso-orange);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.25rem 0.8rem;
+      border-radius: var(--radius-full);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .package-amount {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--cso-dark);
+      margin: 0.75rem 0 0.25rem;
+    }
+    .package-bonus {
+      font-size: 0.85rem;
+      color: var(--cso-success);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .package-price {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cso-gray);
+      margin-top: auto;
+      margin-bottom: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed var(--cso-border);
+    }
+    .custom-topup-box {
+      background: #FFFFFF;
+      border: 1px solid var(--cso-border);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      margin-bottom: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fejléc és Navigáció -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-wrapper">
+          <img src="assets/logo.png" alt="Csőneked" class="brand-icon-img" onerror="this.style.display='none'">
+        </div>
+        <div class="brand-title-group">
+          <span class="brand-main-title">C.S.Ő <span>EVENT</span></span>
+          <span class="brand-subtitle">Rendezvény- és Jegyfoglalás</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="events.html" class="nav-link">Rendezvények</a></li>
+          <li class="nav-admin-only"><a href="admin.html" class="nav-link" style="color: var(--cso-orange);">⚙️ Adminisztráció</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="userGreeting" style="display: flex; align-items: center; gap: 0.65rem;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fejléc sáv -->
+  <section style="background: linear-gradient(135deg, #1C1C1C 0%, #2A1C15 100%); color: #fff; padding: 2.75rem 0; border-bottom: 3px solid var(--cso-orange);">
+    <div class="container">
+      <h1 style="font-family: var(--font-heading); font-size: 2.3rem; font-weight: 800; margin-bottom: 0.4rem; letter-spacing: -0.5px;">
+        🪙 HANCOIN Egyenleg & Feltöltés
+      </h1>
+      <p style="color: #D3CBC4; font-size: 1.05rem;">
+        A portál belső kredit fizetőeszköze. Tölts fel Hancoint azonnali jegyvásárláshoz.
+      </p>
+    </div>
+  </section>
+
+  <!-- Fő Tartalom -->
+  <main class="section-main">
+    <div class="container">
+      
+      <!-- Aktuális Egyenleg Kártya -->
+      <div class="wallet-hero-card">
+        <div>
+          <span class="coin-badge">🪙 Hivatalos Fizetőeszköz</span>
+          <div style="font-size: 0.95rem; color: #D3CBC4; margin-top: 0.75rem;">Jelenlegi felhasználható egyenleged:</div>
+          <div id="displayWalletBalance" class="wallet-balance-num">0 Hc</div>
+          <div id="displayWalletOwner" style="font-size: 0.9rem; color: #A39B94;"></div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 0.5rem; text-align: right;">
+          <div style="font-size: 0.85rem; color: #D3CBC4;">1 Ft = 1 Hc kredit</div>
+          <div style="font-size: 0.8rem; color: var(--cso-orange-soft);">✓ Azonnali jóváírás a fiókodban</div>
+        </div>
+      </div>
+
+      <!-- Csomagválasztó -->
+      <div class="section-title-bar">
+        <div>
+          <h2>Hancoin Csomagok Vásárlása</h2>
+          <p>Válassz a kedvezményes bónusz csomagok közül az azonnali feltöltéshez:</p>
+        </div>
+      </div>
+
+      <div class="packages-grid">
+        <!-- 1. Csomag: Kezdő -->
+        <div class="package-card">
+          <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--cso-dark);">Kezdő Csomag</h3>
+          <div class="package-amount">5 000 Hc</div>
+          <div class="package-bonus">Alap csomag</div>
+          <div class="package-price">5 000 Ft</div>
+          <button onclick="handleBuyPackage(5000, 5000, 'Kezdő Csomag')" class="btn btn-outline" style="width: 100%;">
+            Feltöltés (5 000 Ft)
+          </button>
+        </div>
+
+        <!-- 2. Csomag: Népszerű (Kiemelt) -->
+        <div class="package-card featured">
+          <span class="featured-tag">LEGJOBB ÉRTÉK</span>
+          <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--cso-dark);">Koncert Csomag</h3>
+          <div class="package-amount">16 000 Hc</div>
+          <div class="package-bonus">🎁 +1 000 Hc Bónusz Ajándék!</div>
+          <div class="package-price">15 000 Ft</div>
+          <button onclick="handleBuyPackage(16000, 15000, 'Koncert Csomag (+1 000 Hc ajándék)')" class="btn btn-primary" style="width: 100%;">
+            Feltöltés (15 000 Ft)
+          </button>
+        </div>
+
+        <!-- 3. Csomag: Fesztivál -->
+        <div class="package-card">
+          <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--cso-dark);">Fesztivál Csomag</h3>
+          <div class="package-amount">33 000 Hc</div>
+          <div class="package-bonus">🎁 +3 000 Hc Bónusz Ajándék!</div>
+          <div class="package-price">30 000 Ft</div>
+          <button onclick="handleBuyPackage(33000, 30000, 'Fesztivál Csomag (+3 000 Hc ajándék)')" class="btn btn-outline" style="width: 100%;">
+            Feltöltés (30 000 Ft)
+          </button>
+        </div>
+
+        <!-- 4. Csomag: VIP -->
+        <div class="package-card">
+          <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--cso-dark);">VIP Prémium</h3>
+          <div class="package-amount">57 000 Hc</div>
+          <div class="package-bonus">🎁 +7 000 Hc Bónusz Ajándék!</div>
+          <div class="package-price">50 000 Ft</div>
+          <button onclick="handleBuyPackage(57000, 50000, 'VIP Csomag (+7 000 Hc ajándék)')" class="btn btn-outline" style="width: 100%;">
+            Feltöltés (50 000 Ft)
+          </button>
+        </div>
+      </div>
+
+      <!-- Egyedi összeg feltöltés -->
+      <div class="custom-topup-box">
+        <div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--cso-dark); margin-bottom: 0.25rem;">
+            Egyedi Hancoin Összeg Feltöltése
+          </h3>
+          <p style="color: var(--cso-gray); font-size: 0.9rem;">
+            Adj meg tetszőleges kreditmennyiséget és töltsd fel bankkártyás fizetéssel:
+          </p>
+        </div>
+
+        <form id="customTopupForm" style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap;">
+          <input type="number" id="customAmount" class="form-control" placeholder="Összeg Hc-ban" min="1000" step="500" style="width: 170px;" required>
+          <button type="submit" class="btn btn-primary">
+            💳 Feltöltés indítása
+          </button>
+        </form>
+      </div>
+
+      <!-- Tranzakciós Előzmények -->
+      <div class="section-title-bar">
+        <div>
+          <h2>Hancoin Tranzakciók</h2>
+          <p>Kreditfeltöltések és jegyvásárlások naplója</p>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Dátum</th>
+              <th>Típus</th>
+              <th>Leírás</th>
+              <th>Hancoin Összeg</th>
+              <th>Állapot</th>
+            </tr>
+          </thead>
+          <tbody id="walletTransactionsBody">
+            <!-- JS tölti fel -->
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Fizetési Sikeres Modál -->
+  <div id="topupModal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 480px; text-align: center;">
+      <div class="modal-body" style="padding: 2.5rem 2rem;">
+        <div style="font-size: 3.5rem; margin-bottom: 0.5rem;">🎉</div>
+        <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--cso-dark); margin-bottom: 0.5rem;">
+          Sikeres Feltöltés!
+        </h3>
+        <p id="topupModalText" style="color: var(--cso-gray); font-size: 0.95rem; margin-bottom: 1.5rem;"></p>
+        <button onclick="closeModal('topupModal'); loadWalletUI();" class="btn btn-primary" style="width: 100%;">
+          Rendben, vissza a pénztárcához
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lábléc -->
+  <footer class="site-footer">
+    <div class="container footer-bottom-bar" style="border-top: none; padding-top: 0; justify-content: center;">
+      <div>
+        © <span id="currentYear">2026</span> C.S.Ő EVENT · Készítette a <strong>Csőneked</strong> csapat.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Szkriptek -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    async function loadWalletUI() {
+      if (!Auth.requireAuth('auth.html')) return;
+
+      const user = await Auth.refreshUser();
+      const balanceEl = document.getElementById('displayWalletBalance');
+      const ownerEl = document.getElementById('displayWalletOwner');
+      
+      if (balanceEl) balanceEl.textContent = formatCurrency(user.balance || 0);
+      if (ownerEl) ownerEl.textContent = `Fiók: ${user.name} (${user.email})`;
+
+      await loadTransactionsTable(user.id);
+    }
+
+    async function loadTransactionsTable(userId) {
+      const tbody = document.getElementById('walletTransactionsBody');
+      if (!tbody) return;
+
+      let list = [];
+      try {
+        if (window.Api && typeof window.Api.getTransactions === 'function') {
+          list = await window.Api.getTransactions(userId);
+        } else {
+          list = window.DB.getTransactions(userId);
+        }
+      } catch (err) {
+        console.warn('API getTransactions hiba, fallback:', err);
+        list = window.DB.getTransactions(userId);
+      }
+
+      if (!list || list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 2rem;">Még nincs rögzített Hancoin tranzakciód.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map(t => {
+        const isPositive = t.amount >= 0;
+        let badgeType = 'badge-success';
+        let typeName = 'Feltöltés';
+        if (t.type === 'PURCHASE') {
+          badgeType = 'badge-danger';
+          typeName = 'Jegyvásárlás';
+        } else if (t.type === 'REFUND') {
+          badgeType = 'badge-info';
+          typeName = 'Visszatérítés';
+        }
+
+        const dateVal = t.date || t.timestamp;
+
+        return `
+          <tr>
+            <td>${dateVal ? new Date(dateVal).toLocaleString('hu-HU') : '-'}</td>
+            <td><span class="badge ${badgeType}">${typeName}</span></td>
+            <td><strong>${t.description}</strong></td>
+            <td>
+              <strong style="color: ${isPositive ? 'var(--cso-success)' : 'var(--cso-danger)'}; font-size: 1rem;">
+                ${isPositive ? '+' : ''}${formatCurrency(t.amount)}
+              </strong>
+            </td>
+            <td><span class="badge badge-success">Sikeres</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function handleBuyPackage(hancoinAmount, ftPrice, name) {
+      if (Auth.isGuest()) {
+        showToast('Kérjük, előbb jelentkezz be a Hancoin vásárláshoz!', 'warning');
+        setTimeout(() => { window.location.href = 'auth.html'; }, 800);
+        return;
+      }
+
+      try {
+        const user = Auth.getUser();
+        let newBal = 0;
+        try {
+          if (window.Api && typeof window.Api.topup === 'function') {
+            const updatedUser = await window.Api.topup(user.id, hancoinAmount, name);
+            await Auth.refreshUser();
+            newBal = updatedUser.balance;
+          } else {
+            newBal = window.DB.topupHancoin(hancoinAmount, name);
+          }
+        } catch (apiErr) {
+          console.warn('API topup hiba, fallback:', apiErr);
+          newBal = window.DB.topupHancoin(hancoinAmount, name);
+        }
+
+        showToast(`Sikeres vásárlás! Jóváírtunk ${formatCurrency(hancoinAmount)} összeget.`, 'success');
+        
+        document.getElementById('topupModalText').textContent = 
+          `A(z) "${name}" sikeresen kifizetve (${ftPrice} Ft). Az új egyenleged: ${formatCurrency(newBal)}.`;
+        openModal('topupModal');
+
+        await loadWalletUI();
+      } catch (err) {
+        showToast(err.message, 'danger');
+      }
+    }
+
+    document.getElementById('customTopupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const amount = parseInt(document.getElementById('customAmount').value, 10);
+      if (!amount || amount <= 0) return;
+
+      await handleBuyPackage(amount, amount, `Egyedi feltöltés (${formatCurrency(amount)})`);
+      document.getElementById('customAmount').value = '';
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await loadWalletUI();
+      window.addEventListener('balance-changed', () => loadWalletUI());
+    });
+  </script>
+</body>
+</html>

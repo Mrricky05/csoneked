@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saját foglalásaim - C.S.Ő EVENT</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Fejléc és Navigáció -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-wrapper">
+          <img src="assets/logo.png" alt="Csőneked" class="brand-icon-img" onerror="this.style.display='none'">
+        </div>
+        <div class="brand-title-group">
+          <span class="brand-main-title">C.S.Ő <span>EVENT</span></span>
+          <span class="brand-subtitle">Rendezvény- és Jegyfoglalás</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="events.html" class="nav-link">Rendezvények</a></li>
+          <li class="nav-admin-only"><a href="admin.html" class="nav-link" style="color: var(--cso-orange);">⚙️ Adminisztráció</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="userGreeting" style="display: flex; align-items: center; gap: 0.65rem;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fejléc Sáv -->
+  <section style="background: linear-gradient(135deg, #1C1C1C 0%, #291D17 100%); color: #fff; padding: 2.75rem 0; border-bottom: 3px solid var(--cso-orange);">
+    <div class="container">
+      <h1 style="font-family: var(--font-heading); font-size: 2.3rem; font-weight: 800; margin-bottom: 0.4rem; letter-spacing: -0.5px;">
+        Saját Jegyfoglalásaim
+      </h1>
+      <p style="color: #D3CBC4; font-size: 1.05rem;">
+        Itt tekintheted meg a lefoglalt jegyeidet, kinyomtathatod a digitális belépőt, vagy lemondhatod a foglalásodat
+      </p>
+    </div>
+  </section>
+
+  <!-- Fő Tartalom -->
+  <main class="section-main">
+    <div class="container" style="max-width: 920px;">
+      
+      <div class="section-title-bar">
+        <div>
+          <h2>Rögzített jegyeim</h2>
+        </div>
+        <div>
+          <span id="bookingsTotalCount" class="badge badge-info" style="font-size: 0.95rem; padding: 0.4rem 0.8rem;"></span>
+        </div>
+      </div>
+
+      <!-- Foglalások listája -->
+      <div id="bookingsListContainer">
+        <!-- JS dinamikusan rendereli a jegyeket -->
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Lábléc -->
+  <footer class="site-footer">
+    <div class="container footer-bottom-bar" style="border-top: none; padding-top: 0; justify-content: center;">
+      <div>
+        © <span id="currentYear">2026</span> C.S.Ő EVENT · Készítette a <strong>Csőneked</strong> csapat.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Szkriptek -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/bookings.js"></script>
+</body>
+</html>
