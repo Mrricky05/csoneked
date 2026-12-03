@@ -1,0 +1,216 @@
+/* ==========================================================================
+   C.S.Ő EVENT - Adminisztrátori Stíluslap (admin.css)
+   Csőneked Csapat · Meleg réz/grafit téma a prezentáció alapján
+   ========================================================================== */
+
+/* Admin vezérlőpult fejléc sáv */
+.admin-header-bar {
+  background: linear-gradient(135deg, #1C1C1C 0%, #291D17 100%);
+  color: #FFFFFF;
+  padding: 2.25rem 0;
+  margin-bottom: 2rem;
+  border-bottom: 3px solid var(--cso-orange);
+}
+
+.admin-header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.admin-badge {
+  background: var(--cso-orange);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* Statisztikai kártyák (Metrics) */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.metric-card {
+  background: #FFFFFF;
+  padding: 1.4rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--cso-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  transition: var(--transition);
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--cso-orange-soft);
+}
+
+.metric-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  flex-shrink: 0;
+}
+
+.metric-icon.orange { background-color: #FDF4ED; color: var(--cso-orange); }
+.metric-icon.green  { background-color: var(--cso-success-bg); color: var(--cso-success); }
+.metric-icon.dark   { background-color: #EAE5DF; color: var(--cso-dark); }
+.metric-icon.warm   { background-color: #FEF7ED; color: var(--cso-warning); }
+
+.metric-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.metric-value {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--cso-dark);
+  line-height: 1.1;
+}
+
+.metric-label {
+  font-size: 0.84rem;
+  color: var(--cso-gray);
+  font-weight: 600;
+  margin-top: 0.2rem;
+}
+
+/* Admin lapfülek (Tabs) */
+.admin-tabs {
+  display: flex;
+  gap: 0.5rem;
+  border-bottom: 2px solid var(--cso-border);
+  margin-bottom: 1.75rem;
+}
+
+.admin-tab-btn {
+  background: transparent;
+  border: none;
+  padding: 0.85rem 1.4rem;
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--cso-gray);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.admin-tab-btn:hover {
+  color: var(--cso-orange);
+}
+
+.admin-tab-btn.active {
+  color: var(--cso-orange);
+  border-bottom-color: var(--cso-orange);
+}
+
+.tab-pane {
+  display: none;
+}
+
+.tab-pane.active {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Táblázatok */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+  background: #FFFFFF;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--cso-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.92rem;
+}
+
+.admin-table th {
+  background-color: #FAF8F5;
+  color: var(--cso-dark);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding: 1rem 1.25rem;
+  border-bottom: 2px solid var(--cso-border);
+  white-space: nowrap;
+}
+
+.admin-table td {
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--cso-border);
+  vertical-align: middle;
+}
+
+.admin-table tr:hover {
+  background-color: #FDFBF8;
+}
+
+/* Műveleti gombok táblázatban */
+.action-buttons {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.btn-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--cso-border);
+  background: #FFFFFF;
+  cursor: pointer;
+  transition: var(--transition);
+  font-size: 0.95rem;
+}
+
+.btn-icon:hover {
+  background-color: #FAF8F5;
+}
+
+.btn-icon.edit:hover {
+  background-color: #FDF4ED;
+  border-color: var(--cso-orange);
+  color: var(--cso-orange);
+}
+
+.btn-icon.delete:hover {
+  background-color: var(--cso-danger-bg);
+  border-color: var(--cso-danger);
+  color: var(--cso-danger);
+}
