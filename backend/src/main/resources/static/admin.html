@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adminisztrátori Vezérlőpult - C.S.Ő EVENT</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+  <!-- Fejléc és Navigáció -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand-logo">
+        <div class="brand-icon-wrapper">
+          <img src="assets/logo.png" alt="Csőneked" class="brand-icon-img" onerror="this.style.display='none'">
+        </div>
+        <div class="brand-title-group">
+          <span class="brand-main-title">C.S.Ő <span>EVENT</span></span>
+          <span class="brand-subtitle">Rendezvény- és Jegyfoglalás</span>
+        </div>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="events.html" class="nav-link">Rendezvények</a></li>
+          <li class="nav-admin-only"><a href="admin.html" class="nav-link active" style="color: var(--cso-orange);">⚙️ Adminisztráció</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <div id="userGreeting" style="display: flex; align-items: center; gap: 0.65rem;"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Admin Header Bar -->
+  <section class="admin-header-bar">
+    <div class="container admin-header-content">
+      <div>
+        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
+          <span class="admin-badge">Adminisztráció</span>
+          <span style="font-size: 0.85rem; color: #D3CBC4;">Rendszerfelügyelet & Férőhely Kapacitások</span>
+        </div>
+        <h1 style="font-family: var(--font-heading); font-size: 2.3rem; font-weight: 800; line-height: 1.2;">
+          Rendezvény- és Jegykezelő Pult
+        </h1>
+        <p style="color: #D3CBC4; font-size: 0.98rem; margin-top: 0.35rem;">
+          Rendezvények létrehozása, férőhely kapacitások és a Hancoin (Hc) jegyfoglalások áttekintése.
+        </p>
+      </div>
+
+      <div>
+        <button onclick="openNewEventModal()" class="btn btn-primary btn-lg">
+          ➕ Új Rendezvény Meghirdetése
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fő Tartalom -->
+  <main class="container" style="margin-bottom: 4rem;">
+    
+    <!-- 4 Fő Mérőszám (Metrics Cards) -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon orange">📅</div>
+        <div class="metric-content">
+          <div id="metricTotalEvents" class="metric-value">0</div>
+          <div class="metric-label">Összes Rendezvény</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon green">🎟️</div>
+        <div class="metric-content">
+          <div id="metricActiveBookings" class="metric-value">0</div>
+          <div class="metric-label">Aktív Jegyfoglalás</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon dark">🪙</div>
+        <div class="metric-content">
+          <div id="metricTotalRevenue" class="metric-value">0 Hc</div>
+          <div class="metric-label">Összesített Hancoin Bevétel</div>
+        </div>
+      </div>
+
+      <div class="metric-card">
+        <div class="metric-icon warm">📊</div>
+        <div class="metric-content">
+          <div id="metricOccupancyRate" class="metric-value">0%</div>
+          <div class="metric-label">Férőhely Telítettség (Admin infó)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Lapfülek (Tabs) -->
+    <div class="admin-tabs">
+      <button class="admin-tab-btn active" data-target="eventsTab">
+        🎪 Rendezvények & Kapacitások Kezelése
+      </button>
+      <button class="admin-tab-btn" data-target="bookingsTab">
+        📋 Beérkezett Jegyfoglalások
+      </button>
+    </div>
+
+    <!-- 1. Lapfül: Rendezvények Kezelése -->
+    <div id="eventsTab" class="tab-pane active">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="font-family: var(--font-heading); color: var(--cso-dark); font-size: 1.25rem;">Rögzített rendezvények és férőhelyek</h3>
+        <span style="font-size: 0.85rem; color: var(--cso-gray);">A pontos szabad helyek számát csak az adminisztrátor látja</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Rendezvény</th>
+              <th>Kategória</th>
+              <th>Időpont</th>
+              <th>Helyszín</th>
+              <th>Jegyár (Hc)</th>
+              <th>Foglalt / Összes férőhely</th>
+              <th>Műveletek</th>
+            </tr>
+          </thead>
+          <tbody id="adminEventsTableBody">
+            <!-- JS tölti fel -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- 2. Lapfül: Összes Foglalás Áttekintése -->
+    <div id="bookingsTab" class="tab-pane">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="font-family: var(--font-heading); color: var(--cso-dark); font-size: 1.25rem;">Felhasználói jegyfoglalások áttekintője</h3>
+        <span style="font-size: 0.85rem; color: var(--cso-gray);">Hancoin levonások és lemondások naplója</span>
+      </div>
+
+      <div class="table-responsive">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Foglalási kód</th>
+              <th>Esemény</th>
+              <th>Megrendelő</th>
+              <th>Darabszám</th>
+              <th>Fizetett Hancoin</th>
+              <th>Rögzítve</th>
+              <th>Státusz</th>
+            </tr>
+          </thead>
+          <tbody id="adminBookingsTableBody">
+            <!-- JS tölti fel -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Rendezvény Létrehozása / Módosítása Modál -->
+  <div id="eventModal" class="modal-overlay">
+    <div class="modal-content" style="max-width: 680px;">
+      <div class="modal-header">
+        <h3 id="eventModalTitle" class="modal-title">Új rendezvény létrehozása</h3>
+        <button class="modal-close-btn" onclick="closeModal('eventModal')">&times;</button>
+      </div>
+
+      <form id="eventAdminForm">
+        <div class="modal-body">
+          <div class="form-group">
+            <label for="formTitle" class="form-label">Rendezvény Címe *</label>
+            <input type="text" id="formTitle" class="form-control" placeholder="Pl. Campus Fesztivál 2026" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formCategory" class="form-label">Kategória *</label>
+              <select id="formCategory" class="form-control" required>
+                <option value="koncert">Koncert & Zene</option>
+                <option value="szinhaz">Színház & Kultúra</option>
+                <option value="fesztival">Fesztivál</option>
+                <option value="konferencia">Konferencia & Workshop</option>
+                <option value="sport">Sport & Szabadidő</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="formOrganizer" class="form-label">Szervező neve / Kft.</label>
+              <input type="text" id="formOrganizer" class="form-control" placeholder="Pl. Csőneked Event Kft.">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formDate" class="form-label">Dátum *</label>
+              <input type="date" id="formDate" class="form-control" required>
+            </div>
+
+            <div class="form-group">
+              <label for="formTime" class="form-label">Kezdés időpontja *</label>
+              <input type="time" id="formTime" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="formLocation" class="form-label">Helyszín (Város, épület) *</label>
+            <input type="text" id="formLocation" class="form-control" placeholder="Pl. Debrecen, Nagyerdő Szabadtéri Színpad" required>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="formPrice" class="form-label">Jegyár (Hancoin - Hc / fő) *</label>
+              <input type="number" id="formPrice" class="form-control" min="0" step="100" placeholder="Pl. 8900" required>
+            </div>
+
+            <div class="form-group">
+              <label for="formTotalCapacity" class="form-label">Férőhely Kapacitás (fő) *</label>
+              <input type="number" id="formTotalCapacity" class="form-control" min="1" placeholder="Pl. 250" required>
+              <small class="form-help">A maximális férőhelyek száma (csak az admin látja).</small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="formImageUrl" class="form-label">Borítókép URL</label>
+            <input type="url" id="formImageUrl" class="form-control" placeholder="https://images.unsplash.com/...">
+          </div>
+
+          <div class="form-group">
+            <label for="formDescription" class="form-label">Részletes programleírás *</label>
+            <textarea id="formDescription" class="form-control" rows="4" placeholder="A rendezvény bemutatása, fellépők, programok..." required></textarea>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="closeModal('eventModal')">Mégse</button>
+          <button type="submit" class="btn btn-primary">Mentés az adatbázisba</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Lábléc -->
+  <footer class="site-footer">
+    <div class="container footer-bottom-bar" style="border-top: none; padding-top: 0;">
+      <div>
+        © <span id="currentYear">2026</span> C.S.Ő EVENT · Készítette a <strong>Csőneked</strong> csapat.
+      </div>
+      <div>
+        <button onclick="handleResetData()" class="btn btn-outline btn-sm" style="color: #D3CBC4; border-color: #3A3531; font-size: 0.78rem;">
+          🔄 Mintaadatok visszaállítása
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Szkriptek -->
+  <script src="js/config.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
