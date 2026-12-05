@@ -174,21 +174,6 @@ window.addEventListener('balance-changed', (e) => {
   }
 });
 
-// Adatbázis visszaállítása
-async function handleResetData() {
-  if (confirm('Biztosan visszaállítod az SQLite adatbázis adatait a kezdeti mintaadatokra?')) {
-    try {
-      await window.Api.resetData();
-      showToast('Az SQLite adatbázis adatai sikeresen visszaálltak a mintaadatokra!', 'success');
-      setTimeout(() => {
-        window.location.reload();
-      }, 700);
-    } catch (e) {
-      showToast('Hiba az adatok visszaállításakor: ' + e.message, 'danger');
-    }
-  }
-}
-
 document.addEventListener('DOMContentLoaded', () => {
   setupNavigation();
 });

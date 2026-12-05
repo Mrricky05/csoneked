@@ -83,7 +83,7 @@ const Auth = {
 
   /**
    * Valódi regisztráció az SQLite adatbázisba (/api/auth/register)
-   * Új regisztrált felhasználónak 15 000 Hc kezdő egyenleg jóváírásával
+   * Új regisztrált felhasználó létrehozása 0 Hc kezdő egyenleggel
    */
   async register(name, email, password, passwordConfirm) {
     if (!name || !email || !password || !passwordConfirm) {
@@ -104,7 +104,7 @@ const Auth = {
     try {
       const user = await window.Api.register(name.trim(), email.trim(), password, passwordConfirm);
       localStorage.setItem(SESSION_KEY, JSON.stringify(user));
-      showToast(`Sikeres regisztráció! Üdvözlünk, ${user.name}! Jóváírtunk 15 000 Hc kezdő egyenleget.`, 'success');
+      showToast(`Sikeres regisztráció! Üdvözlünk, ${user.name}!`, 'success');
       return user;
     } catch (err) {
       showToast(err.message || 'Sikertelen regisztráció!', 'danger');

@@ -41,13 +41,12 @@
       <div>
         <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem;">
           <span class="admin-badge">Adminisztráció</span>
-          <span style="font-size: 0.85rem; color: #D3CBC4;">Rendszerfelügyelet & Férőhely Kapacitások</span>
         </div>
         <h1 style="font-family: var(--font-heading); font-size: 2.3rem; font-weight: 800; line-height: 1.2;">
           Rendezvény- és Jegykezelő Pult
         </h1>
         <p style="color: #D3CBC4; font-size: 0.98rem; margin-top: 0.35rem;">
-          Rendezvények létrehozása, férőhely kapacitások és a Hancoin (Hc) jegyfoglalások áttekintése.
+          Rendezvények létrehozása, férőhely kapacitások és jegyfoglalások áttekintése.
         </p>
       </div>
 
@@ -92,7 +91,7 @@
         <div class="metric-icon warm">📊</div>
         <div class="metric-content">
           <div id="metricOccupancyRate" class="metric-value">0%</div>
-          <div class="metric-label">Férőhely Telítettség (Admin infó)</div>
+          <div class="metric-label">Férőhely Telítettség</div>
         </div>
       </div>
     </div>
@@ -100,7 +99,7 @@
     <!-- Lapfülek (Tabs) -->
     <div class="admin-tabs">
       <button class="admin-tab-btn active" data-target="eventsTab">
-        🎪 Rendezvények & Kapacitások Kezelése
+        🎪 Rendezvények Kezelése
       </button>
       <button class="admin-tab-btn" data-target="bookingsTab">
         📋 Beérkezett Jegyfoglalások
@@ -111,7 +110,6 @@
     <div id="eventsTab" class="tab-pane active">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
         <h3 style="font-family: var(--font-heading); color: var(--cso-dark); font-size: 1.25rem;">Rögzített rendezvények és férőhelyek</h3>
-        <span style="font-size: 0.85rem; color: var(--cso-gray);">A pontos szabad helyek számát csak az adminisztrátor látja</span>
       </div>
 
       <div class="table-responsive">
@@ -138,7 +136,6 @@
     <div id="bookingsTab" class="tab-pane">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
         <h3 style="font-family: var(--font-heading); color: var(--cso-dark); font-size: 1.25rem;">Felhasználói jegyfoglalások áttekintője</h3>
-        <span style="font-size: 0.85rem; color: var(--cso-gray);">Hancoin levonások és lemondások naplója</span>
       </div>
 
       <div class="table-responsive">
@@ -222,7 +219,6 @@
             <div class="form-group">
               <label for="formTotalCapacity" class="form-label">Férőhely Kapacitás (fő) *</label>
               <input type="number" id="formTotalCapacity" class="form-control" min="1" placeholder="Pl. 250" required>
-              <small class="form-help">A maximális férőhelyek száma (csak az admin látja).</small>
             </div>
           </div>
 
@@ -247,14 +243,9 @@
 
   <!-- Lábléc -->
   <footer class="site-footer">
-    <div class="container footer-bottom-bar" style="border-top: none; padding-top: 0;">
+    <div class="container footer-bottom-bar" style="border-top: none; padding-top: 0; justify-content: center;">
       <div>
         © <span id="currentYear">2026</span> C.S.Ő EVENT · Készítette a <strong>Csőneked</strong> csapat.
-      </div>
-      <div>
-        <button onclick="handleResetData()" class="btn btn-outline btn-sm" style="color: #D3CBC4; border-color: #3A3531; font-size: 0.78rem;">
-          🔄 Mintaadatok visszaállítása
-        </button>
       </div>
     </div>
   </footer>

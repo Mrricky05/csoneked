@@ -181,7 +181,7 @@
       <div class="section-title-bar">
         <div>
           <h2>Hancoin Csomagok Vásárlása</h2>
-          <p>Válassz a kedvezményes bónusz csomagok közül az azonnali feltöltéshez:</p>
+          <p>Válassz a csomagok közül az azonnali feltöltéshez:</p>
         </div>
       </div>
 
@@ -190,7 +190,7 @@
         <div class="package-card">
           <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--cso-dark);">Kezdő Csomag</h3>
           <div class="package-amount">5 000 Hc</div>
-          <div class="package-bonus">Alap csomag</div>
+          <div class="package-bonus" style="color: var(--cso-gray);">Alap csomag</div>
           <div class="package-price">5 000 Ft</div>
           <button onclick="handleBuyPackage(5000, 5000, 'Kezdő Csomag')" class="btn btn-outline" style="width: 100%;">
             Feltöltés (5 000 Ft)
@@ -199,12 +199,12 @@
 
         <!-- 2. Csomag: Népszerű (Kiemelt) -->
         <div class="package-card featured">
-          <span class="featured-tag">LEGJOBB ÉRTÉK</span>
+          <span class="featured-tag">NÉPSZERŰ</span>
           <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--cso-dark);">Koncert Csomag</h3>
-          <div class="package-amount">16 000 Hc</div>
-          <div class="package-bonus">🎁 +1 000 Hc Bónusz Ajándék!</div>
+          <div class="package-amount">15 000 Hc</div>
+          <div class="package-bonus" style="color: var(--cso-gray);">Normál csomag</div>
           <div class="package-price">15 000 Ft</div>
-          <button onclick="handleBuyPackage(16000, 15000, 'Koncert Csomag (+1 000 Hc ajándék)')" class="btn btn-primary" style="width: 100%;">
+          <button onclick="handleBuyPackage(15000, 15000, 'Koncert Csomag')" class="btn btn-primary" style="width: 100%;">
             Feltöltés (15 000 Ft)
           </button>
         </div>
@@ -212,10 +212,10 @@
         <!-- 3. Csomag: Fesztivál -->
         <div class="package-card">
           <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--cso-dark);">Fesztivál Csomag</h3>
-          <div class="package-amount">33 000 Hc</div>
-          <div class="package-bonus">🎁 +3 000 Hc Bónusz Ajándék!</div>
+          <div class="package-amount">30 000 Hc</div>
+          <div class="package-bonus" style="color: var(--cso-gray);">Fesztivál csomag</div>
           <div class="package-price">30 000 Ft</div>
-          <button onclick="handleBuyPackage(33000, 30000, 'Fesztivál Csomag (+3 000 Hc ajándék)')" class="btn btn-outline" style="width: 100%;">
+          <button onclick="handleBuyPackage(30000, 30000, 'Fesztivál Csomag')" class="btn btn-outline" style="width: 100%;">
             Feltöltés (30 000 Ft)
           </button>
         </div>
@@ -223,10 +223,10 @@
         <!-- 4. Csomag: VIP -->
         <div class="package-card">
           <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--cso-dark);">VIP Prémium</h3>
-          <div class="package-amount">57 000 Hc</div>
-          <div class="package-bonus">🎁 +7 000 Hc Bónusz Ajándék!</div>
+          <div class="package-amount">50 000 Hc</div>
+          <div class="package-bonus" style="color: var(--cso-gray);">Prémium csomag</div>
           <div class="package-price">50 000 Ft</div>
-          <button onclick="handleBuyPackage(57000, 50000, 'VIP Csomag (+7 000 Hc ajándék)')" class="btn btn-outline" style="width: 100%;">
+          <button onclick="handleBuyPackage(50000, 50000, 'VIP Prémium Csomag')" class="btn btn-outline" style="width: 100%;">
             Feltöltés (50 000 Ft)
           </button>
         </div>

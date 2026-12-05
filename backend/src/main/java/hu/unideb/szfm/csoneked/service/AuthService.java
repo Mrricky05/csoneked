@@ -4,10 +4,7 @@ import hu.unideb.szfm.csoneked.dto.LoginRequest;
 import hu.unideb.szfm.csoneked.dto.RegisterRequest;
 import hu.unideb.szfm.csoneked.dto.UserDto;
 import hu.unideb.szfm.csoneked.model.Role;
-import hu.unideb.szfm.csoneked.model.Transaction;
-import hu.unideb.szfm.csoneked.model.TransactionType;
 import hu.unideb.szfm.csoneked.model.User;
-import hu.unideb.szfm.csoneked.repository.TransactionRepository;
 import hu.unideb.szfm.csoneked.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,14 +19,10 @@ import java.util.stream.Collectors;
 @Service
 public class AuthService {
 
-    private static final long WELCOME_BONUS_HANCOIN = 15000L;
-
     private final UserRepository userRepository;
-    private final TransactionRepository transactionRepository;
 
-    public AuthService(UserRepository userRepository, TransactionRepository transactionRepository) {
+    public AuthService(UserRepository userRepository) {
         this.userRepository = userRepository;
-        this.transactionRepository = transactionRepository;
     }
 
     /**
@@ -47,7 +40,7 @@ public class AuthService {
     }
 
     /**
-     * Új felhasználó regisztrációja kötelező jelszó-megerősítéssel és 15 000 Hc kezdő kredittel
+     * Új felhasználó regisztrációja kötelező jelszó-megerősítéssel és 0 Hc kezdő egyenleggel
      */
     @Transactional
     public UserDto register(RegisterRequest request) {
@@ -70,21 +63,11 @@ public class AuthService {
                 .email(email)
                 .password(request.getPassword())
                 .role(Role.USER)
-                .balance(WELCOME_BONUS_HANCOIN)
+                .balance(0L)
                 .createdAt(LocalDateTime.now())
                 .build();
 
         newUser = userRepository.save(newUser);
-
-        // Kezdő jóváírási tranzakció naplózása
-        Transaction welcomeTransaction = Transaction.builder()
-                .user(newUser)
-                .type(TransactionType.TOPUP)
-                .amount(WELCOME_BONUS_HANCOIN)
-                .description("Regisztrációs ajándék kezdő jóváírás (+15 000 Hc)")
-                .date(LocalDateTime.now())
-                .build();
-        transactionRepository.save(welcomeTransaction);
 
         return UserDto.fromEntity(newUser);
     }

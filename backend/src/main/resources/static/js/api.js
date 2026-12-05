@@ -145,12 +145,6 @@ const Api = {
   // --- Adminisztráció ---
   async getMetrics() {
     return this.request('/admin/metrics');
-  },
-
-  async resetData() {
-    return this.request('/admin/reset-data', {
-      method: 'POST'
-    });
   }
 };
 

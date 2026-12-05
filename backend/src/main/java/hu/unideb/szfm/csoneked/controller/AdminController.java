@@ -1,6 +1,5 @@
 package hu.unideb.szfm.csoneked.controller;
 
-import hu.unideb.szfm.csoneked.config.DataInitializer;
 import hu.unideb.szfm.csoneked.dto.AdminMetricsDto;
 import hu.unideb.szfm.csoneked.dto.ApiResponse;
 import hu.unideb.szfm.csoneked.model.Booking;
@@ -8,8 +7,6 @@ import hu.unideb.szfm.csoneked.model.BookingStatus;
 import hu.unideb.szfm.csoneked.model.Event;
 import hu.unideb.szfm.csoneked.repository.BookingRepository;
 import hu.unideb.szfm.csoneked.repository.EventRepository;
-import hu.unideb.szfm.csoneked.repository.TransactionRepository;
-import hu.unideb.szfm.csoneked.repository.UserRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,20 +18,11 @@ public class AdminController {
 
     private final EventRepository eventRepository;
     private final BookingRepository bookingRepository;
-    private final UserRepository userRepository;
-    private final TransactionRepository transactionRepository;
-    private final DataInitializer dataInitializer;
 
     public AdminController(EventRepository eventRepository,
-                           BookingRepository bookingRepository,
-                           UserRepository userRepository,
-                           TransactionRepository transactionRepository,
-                           DataInitializer dataInitializer) {
+                           BookingRepository bookingRepository) {
         this.eventRepository = eventRepository;
         this.bookingRepository = bookingRepository;
-        this.userRepository = userRepository;
-        this.transactionRepository = transactionRepository;
-        this.dataInitializer = dataInitializer;
     }
 
     /**
@@ -67,20 +55,5 @@ public class AdminController {
                 .build();
 
         return ResponseEntity.ok(ApiResponse.ok(metrics));
-    }
-
-    /**
-     * SQLite mintaadatok alaphelyzetbe állítása a kurzus bemutatójához
-     */
-    @PostMapping("/reset-data")
-    public ResponseEntity<ApiResponse<String>> resetData() {
-        bookingRepository.deleteAll();
-        transactionRepository.deleteAll();
-        eventRepository.deleteAll();
-        userRepository.deleteAll();
-
-        dataInitializer.seedData();
-
-        return ResponseEntity.ok(ApiResponse.ok("Az SQLite adatbázis adatai sikeresen visszaálltak a kezdeti mintaadatokra!", "RESET_OK"));
     }
 }

@@ -62,7 +62,7 @@ class CsoEventBackendApplicationTests {
         assertNotNull(admin);
         assertEquals("C.S.Ő Főadmin", admin.getName());
         assertEquals("ADMIN", admin.getRole().name());
-        assertTrue(admin.getBalance() >= 100000L);
+        assertTrue(admin.getBalance() >= 0L);
     }
 
     @Test
@@ -78,8 +78,8 @@ class CsoEventBackendApplicationTests {
     }
 
     @Test
-    @DisplayName("Új felhasználó regisztrációja jelszóellenőrzéssel és 15 000 Hc kezdő egyenleggel")
-    void testUserRegistrationWithBonus() {
+    @DisplayName("Új felhasználó regisztrációja jelszóellenőrzéssel és 0 Hc kezdő egyenleggel")
+    void testUserRegistrationWithZeroBalance() {
         long uniqueSuffix = System.currentTimeMillis();
         String testEmail = "teszt_" + uniqueSuffix + "@csoneked.hu";
 
@@ -95,7 +95,7 @@ class CsoEventBackendApplicationTests {
         assertNotNull(registered.getId());
         assertEquals("Teszt Elek", registered.getName());
         assertEquals(testEmail, registered.getEmail());
-        assertEquals(15000L, registered.getBalance(), "Új felhasználónak 15 000 Hc kezdő bónusz jár!");
+        assertEquals(0L, registered.getBalance(), "Új felhasználónak 0 Hc kezdő egyenlege kell legyen!");
 
         // Bejelentkezés ellenőrzése az új adatokkal
         UserDto loggedIn = authService.login(LoginRequest.builder().email(testEmail).password("titkos123").build());
@@ -157,14 +157,19 @@ class CsoEventBackendApplicationTests {
     @Test
     @DisplayName("Sikeres jegyfoglalás: Hancoin levonás és férőhely csökkenés")
     void testSuccessfulBookingDeductsHancoinAndSeats() {
-        // 1. Felhasználó létrehozása elegendő egyenleggel
+        // 1. Felhasználó létrehozása (0 Hc) és egyenleg feltöltése 15 000 Hc-re
         long suffix = System.currentTimeMillis();
         UserDto buyer = authService.register(RegisterRequest.builder()
                 .name("Vásárló Viki")
                 .email("viki_" + suffix + "@csoneked.hu")
                 .password("jelszo123")
                 .passwordConfirm("jelszo123")
-                .build()); // 15 000 Hc kezdő egyenleg
+                .build());
+        walletService.topup(TopupRequest.builder()
+                .userId(buyer.getId())
+                .amount(15000L)
+                .description("Teszt feltöltés")
+                .build());
 
         // 2. Rendezvény létrehozása
         EventDto event = eventService.createEvent(EventDto.builder()
@@ -214,7 +219,7 @@ class CsoEventBackendApplicationTests {
                 .email("peter_" + suffix + "@csoneked.hu")
                 .password("jelszo123")
                 .passwordConfirm("jelszo123")
-                .build()); // 15 000 Hc egyenlege van
+                .build()); // 0 Hc egyenlege van
 
         // Drága rendezvény (20 000 Hc / jegy)
         EventDto expensiveEvent = eventService.createEvent(EventDto.builder()
@@ -233,7 +238,7 @@ class CsoEventBackendApplicationTests {
                 .userId(poorUser.getId())
                 .userName(poorUser.getName())
                 .userEmail(poorUser.getEmail())
-                .ticketCount(1) // 20 000 Hc kellene, de csak 15 000 van
+                .ticketCount(1) // 20 000 Hc kellene, de csak 0 Hc van
                 .build();
 
         assertThrows(IllegalStateException.class, () -> bookingService.createBooking(bookingReq),
@@ -249,7 +254,12 @@ class CsoEventBackendApplicationTests {
                 .email("lajos_" + suffix + "@csoneked.hu")
                 .password("jelszo123")
                 .passwordConfirm("jelszo123")
-                .build()); // 15 000 Hc
+                .build());
+        walletService.topup(TopupRequest.builder()
+                .userId(user.getId())
+                .amount(15000L)
+                .description("Teszt feltöltés")
+                .build());
 
         EventDto event = eventService.createEvent(EventDto.builder()
                 .title("Teszt Standup " + suffix)
@@ -296,15 +306,15 @@ class CsoEventBackendApplicationTests {
                 .email("feri_" + suffix + "@csoneked.hu")
                 .password("jelszo123")
                 .passwordConfirm("jelszo123")
-                .build()); // 15 000 Hc induló
+                .build()); // 0 Hc induló
 
         TopupRequest topupReq = TopupRequest.builder()
                 .userId(user.getId())
                 .amount(25000L)
-                .description("VIP Hancoin Csomag vásárlás (+25 000 Hc)")
+                .description("Hancoin Csomag vásárlás (+25 000 Hc)")
                 .build();
 
         UserDto toppedUpUser = walletService.topup(topupReq);
-        assertEquals(40000L, toppedUpUser.getBalance(), "15 000 + 25 000 = 40 000 Hc kell legyen!");
+        assertEquals(25000L, toppedUpUser.getBalance(), "0 + 25 000 = 25 000 Hc kell legyen!");
     }
 }

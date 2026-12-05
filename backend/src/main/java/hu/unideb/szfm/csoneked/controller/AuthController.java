@@ -30,7 +30,7 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<ApiResponse<UserDto>> register(@Valid @RequestBody RegisterRequest request) {
         UserDto user = authService.register(request);
-        return ResponseEntity.ok(ApiResponse.ok("Sikeres regisztráció! 15 000 Hc kezdő egyenleget jóváírtunk.", user));
+        return ResponseEntity.ok(ApiResponse.ok("Sikeres regisztráció!", user));
     }
 
     @GetMapping("/user/{id}")
