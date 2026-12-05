@@ -2,7 +2,6 @@ target/
 *.log
 .DS_Store
 Thumbs.db
-*.db
 *.db-journal
 .idea/
 *.iml

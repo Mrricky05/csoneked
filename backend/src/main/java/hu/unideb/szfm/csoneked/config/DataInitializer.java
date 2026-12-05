@@ -46,9 +46,9 @@ public class DataInitializer implements CommandLineRunner {
 
     public void seedAdminUser() {
         User admin = User.builder()
-                .name("C.S.Ő Főadmin")
+                .name("Főadmin")
                 .email("admin@csoneked.hu")
-                .password("admin")
+                .password("asd123")
                 .role(Role.ADMIN)
                 .balance(0L)
                 .createdAt(LocalDateTime.now())
